@@ -1,0 +1,6 @@
+msg.payload = {
+    type: "uint16",
+    value: 127
+};
+return msg;
+

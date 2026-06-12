@@ -1,0 +1,14 @@
+if (msg.payload === true) {
+    msg.payload = {
+        type: "uint16",
+        value: 129
+    };
+} else {
+    msg.payload = {
+        type: "uint16",
+        value: 136
+    };
+}
+
+return msg;
+

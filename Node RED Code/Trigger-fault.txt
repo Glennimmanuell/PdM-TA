@@ -1,0 +1,12 @@
+if (msg.topic === 'fault' && msg.payload === 'FAULT DETECTED') {
+    msg.payload = {
+        title: 'FAULT DETECTED',
+        msg: 'EFC3610 Inverter fault has been detected! Check immediately.',
+        showCountdown: true,
+        timeout: 8,
+        type: 'error',
+        position: 'top right'
+    };
+    return msg;
+}
+return null;

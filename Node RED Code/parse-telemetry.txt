@@ -1,0 +1,16 @@
+var d = msg.payload;
+var temperature  = { payload: parseFloat(d.temperature.toFixed(2)),  topic: 'temperature' };
+var speed        = { payload: parseFloat(d.speed.toFixed(2)),         topic: 'speed' };
+var frequency    = { payload: parseFloat(d.frequency.toFixed(2)),     topic: 'frequency' };
+var dc_bus       = { payload: parseFloat(d.dc_bus_voltage.toFixed(2)),topic: 'dc_bus' };
+var out_voltage  = { payload: parseFloat(d.output_voltage.toFixed(2)),topic: 'out_voltage' };
+var out_current  = { payload: parseFloat(d.output_current.toFixed(2)),topic: 'out_current' };
+var hi_current   = { payload: parseFloat(d.high_res_current.toFixed(2)), topic: 'hi_current' };
+var load_index   = { payload: parseFloat(d.load_index.toFixed(4)),    topic: 'load_index' };
+var power        = { payload: parseFloat(d.power.toFixed(2)),         topic: 'power' };
+var thermal_load = { payload: parseFloat(d.thermal_load.toFixed(2)),  topic: 'thermal_load' };
+var fault = d.fault
+    ? { payload: 'FAULT DETECTED', topic: 'fault' }
+    : { payload: '', topic: 'fault' };
+var rul          = { payload: parseFloat(d.rul.toFixed(2)),            topic: 'rul' };
+return [temperature, speed, frequency, dc_bus, out_voltage, out_current, hi_current, load_index, power, thermal_load, fault, rul];
